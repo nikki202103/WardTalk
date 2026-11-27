@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WardTalk · Speaking practice</title>
+<style>
+:root{--teal:#075e60;--ink:#16383b;--muted:#526b6d;--line:#d7e7e4;--bg:#f3f8f7}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}header{background:#fff;border-bottom:1px solid var(--line)}.bar,main{max-width:940px;margin:auto;padding:18px 20px}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font-size:25px;font-weight:800;color:var(--teal);letter-spacing:-1px}.tag,.eyebrow{font-size:12px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}.tag{background:#e2f0ed;padding:7px 10px;border-radius:20px;white-space:nowrap}main{padding-top:28px;padding-bottom:40px}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-.035em;margin:10px 0}h2{font-size:22px;margin:8px 0}p{margin:8px 0 16px}.muted,small{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:16px}.grid .card{display:flex;flex-direction:column;margin:0}.grid .card button{margin-top:auto}.avatar{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#dcefeb;color:var(--teal);font-weight:800;font-size:22px}.pill{font-size:13px;color:var(--teal);font-weight:650}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}button,select{font:inherit;border-radius:11px;padding:12px 16px;min-height:46px}button{background:var(--teal);border:1px solid var(--teal);color:#fff;font-weight:650;cursor:pointer}button.secondary{background:#fff;color:var(--teal);border-color:var(--line)}button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible{outline:3px solid #51b5ad;outline-offset:2px}select{width:100%;background:#fff;border:1px solid #a9c7c4;color:var(--ink)}label{display:block;font-weight:650;margin:10px 0 5px}ol{padding-left:24px}li{margin-bottom:9px}.clock{font-size:44px;font-variant-numeric:tabular-nums;font-weight:750;color:var(--teal)}progress,audio{width:100%;margin:10px 0;accent-color:var(--teal)}#transcript{background:var(--bg);padding:14px;border-radius:10px;min-height:72px;white-space:pre-wrap;overflow-wrap:anywhere}#status{min-height:30px;font-weight:600} [hidden]{display:none!important}@media(max-width:680px){.grid{grid-template-columns:1fr}.bar,main{padding-left:15px;padding-right:15px}.actions button{flex:1}.card{padding:16px}.tag{font-size:10px}}
+
+#history{display:grid;gap:10px;max-height:420px;overflow:auto;padding:4px}.turn{padding:12px 14px;border-radius:12px;background:#edf5f4;overflow-wrap:anywhere}.turn.nurse{background:#e0eeeb;margin-left:18px}.turn strong{display:block;font-size:12px;color:var(--teal);margin-bottom:4px}textarea{width:100%;min-height:90px;border:1px solid #a9c7c4;border-radius:10px;padding:12px;font:inherit;color:var(--ink)}.patient-line{font-size:clamp(20px,4vw,28px);font-weight:600}.warning{color:#875109}button.end{background:white;border-color:#bdc9c7;color:#6d3232}
+
+.feedback-row{padding:14px 0;border-top:1px solid var(--line)}.feedback-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.state{font-weight:700;font-size:14px}.covered{color:#176442}.partly-covered,.missed{color:#875109}.not-assessed{color:var(--muted)}.evidence{border-left:3px solid #a9c7c4;padding:8px 12px;margin:8px 0;background:var(--bg);overflow-wrap:anywhere}.metric-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.metric{padding:14px;background:var(--bg);border-radius:12px}.metric strong{font-size:32px;color:var(--teal);display:block}mark.jargon{background:#dcefeb;color:inherit;border-radius:3px}mark.unclear{background:#ffedc8;color:inherit;border-radius:3px}mark.both{background:#ffedc8;color:inherit;text-decoration:underline 2px #075e60}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:10px 0}.feedback-row p{margin:6px 0}.delete-note{color:var(--muted);font-size:14px}
+
+.session-bar{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center}.session-bar progress{display:block}.mic-indicator{display:grid;place-items:center;margin:20px auto;width:72px;height:72px;border-radius:50%;background:#dcefeb;font-size:30px}.mic-indicator.active{background:#075e60;box-shadow:0 0 0 8px #dcefeb;color:white;animation:breathe 1.5s infinite}@keyframes breathe{50%{box-shadow:0 0 0 15px #e3f1ee}}@media(prefers-reduced-motion:reduce){.mic-indicator.active{animation:none}}@media(max-width:480px){.session-bar{gap:12px}.session-bar .clock{font-size:36px}}
+</style>
+<link rel="stylesheet" href="/static/phase6.css?v=6">
+</head>
+<body>
+<header><div class="bar"><div class="brand-wrap"><span class="brand-icon"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" aria-hidden="true"><path d="M3 16h3l3-7 5 14 5-18 5 18 3-7h2"/></svg></span><div><div class="brand">WardTalk</div><small>Speak with confidence.</small></div></div><span class="tag">Phase 8.1 · Practice tool</span></div></header>
+<main>
+<section id="home">
+<div class="hero"><div><div class="eyebrow">OET-style speaking practice</div><h1>Better conversations.<br>More confidence.</h1><p>Practise explaining care in everyday English with a simulated patient. Speak naturally, use your own accent, and learn from each conversation.</p><div class="hero-meta"><span>5-minute practice</span><span>3 clinical scenarios</span><span>No exam grades</span></div></div><svg class="hero-art" viewBox="0 0 220 180" aria-hidden="true"><rect x="15" y="17" width="190" height="146" rx="27" fill="#d3e7e0"/><circle cx="110" cy="83" r="57" fill="#e7f2ef"/><circle cx="110" cy="83" r="43" fill="#075e60"/><g fill="none" stroke="white" stroke-width="5" stroke-linecap="round"><rect x="101" y="55" width="18" height="36" rx="9"/><path d="M90 77v7a20 20 0 0 0 40 0v-7M110 104v13m-11 0h22"/></g><g stroke="#397873" stroke-width="3" stroke-linecap="round"><path d="M26 82v10m9-19v28m9-14v10m132-15v10m9-19v28m9-14v10"/></g><rect x="75" y="139" width="70" height="6" rx="3" fill="#87b4aa"/></svg></div>
+<div class="section-heading"><h2>Choose your patient</h2><span>3 practice scenarios</span></div><div id="cards" class="grid"></div>
+<div class="card home-note"><div><h2>Before you start</h2><p class="muted">Find a quiet spot, choose your microphone and speak in English. You can use text if the microphone fails.</p></div><div><h2>Practise privately</h2><p class="muted">Independent practice, not an official OET assessment. Conversation history stays in this browser tab; microphone audio is sent to the WardTalk server for transcription, which returns recognised text. On a hosted site that server is remote. Use fictional details only, not real patient information.</p></div></div>
+</section>
+<section id="brief" hidden>
+<button id="back" class="secondary">← All scenarios</button>
+<div class="brief-layout"><div class="card"><div class="eyebrow">Your role card</div><h1 id="briefName"></h1><p id="briefContext"></p><h2>Your task</h2><p id="briefTask"></p><h2>Required points</h2><ol id="points"></ol><small>Fictional practice scenario. Follow the assigned task rather than inventing medication doses or clinical instructions.</small></div>
+<div class="card"><h2>Preparation time</h2><div id="clock" class="clock" aria-live="off">02:00</div><progress id="prepProgress" max="120" value="120" aria-label="Preparation time remaining"></progress><label for="prepMode">Choose preparation duration</label><select id="prepMode"><option value="120">2 minutes · quick practice</option><option value="180">3 minutes · exam-style practice</option></select><div class="actions"><button id="begin">Start practice / skip preparation</button></div><small>When the timer finishes, the microphone setup screen opens. Microphone access and the five-minute session start only after you choose to begin.</small></div></div>
+</section>
+<section id="practice" hidden>
+<div class="actions practice-nav"><button id="exit" class="secondary">← All scenarios</button><button id="endSession" class="end">End conversation</button></div>
+<div class="card session-bar"><div><div class="eyebrow">Five-minute practice</div><div id="sessionClock" class="clock" aria-live="off">05:00</div></div><div><span id="phaseState" class="pill" role="status">Ready</span><progress id="sessionProgress" max="300" value="0" aria-label="Elapsed practice time"></progress></div></div>
+<div class="practice-layout">
+<div class="card patient-card"><div class="eyebrow">Simulated patient</div><div class="patient-title"><div class="avatar" id="practiceAvatar" aria-hidden="true">P</div><div><h1 id="practiceName"></h1><small id="practiceWard">Clinical role-play</small></div></div><h2 id="opening" class="patient-line"></h2><button id="speak" class="secondary">Replay patient voice</button><p id="voiceStatus" role="status" class="muted"></p><label for="patientMode">Patient conversation mode</label><select id="patientMode"><option value="rules">Adaptive fallback (no model required)</option><option value="llm">Local AI (Ollama must be enabled)</option></select><small id="patientModeStatus" role="status">Adaptive fallback selected.</small></div>
+<div class="card setup-card"><details id="micSettings" open><summary><span>Microphone setup</span></summary><p class="muted">Allow access to list your microphones. Choose your physical microphone, not an unused virtual device.</p><button id="devices" class="secondary">Allow / refresh microphones</button><label for="mic">Input device</label><select id="mic"><option value="">System default microphone</option></select><p id="device" class="muted"></p><label for="sensitivity">Voice detection sensitivity</label><select id="sensitivity"><option value="normal">Normal (recommended)</option><option value="quiet">Quiet voice / sensitive microphone detection</option><option value="noisy">Background noise / less sensitive</option></select><p class="muted">Use Normal first. Pause hands-free to change your settings.</p></details></div>
+<div class="card voice-card"><div class="eyebrow">Your speaking space</div><div class="mic-indicator" id="micIndicator" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="11" y="3" width="10" height="18" rx="5"/><path d="M6 15v1a10 10 0 0 0 20 0v-1M16 26v4m-5 0h10"/></svg></div><p id="status" role="status">Ready. Select your microphone and start practice.</p><div class="meter"><label for="level">Microphone activity</label><progress id="level" max="100" value="0"></progress><small id="meterInfo">Audio detection is idle.</small></div><div class="actions"><button id="autoStart">Start hands-free practice</button><button id="pauseAuto" class="secondary" disabled>Pause hands-free</button></div><div class="actions"><button id="start" class="secondary">Start recording (manual)</button><button id="stop" disabled>Finish my turn</button></div><div class="last-response"><h2>Last recognised response</h2><div id="transcript" aria-live="polite">Your transcript will appear here.</div></div><details class="recording-details"><summary>Listen to your recording</summary><audio id="playback" controls></audio></details><small class="fineprint">Hands-free mode uses microphone volume to detect pauses. Each recording is capped at 30 seconds; use Finish my turn if noise prevents stopping.</small><small class="fineprint">Audio is sent to the WardTalk server for transcription (your computer in local mode, a remote server when hosted). The application does not intentionally save recordings. Patient replies use adaptive rules by default. Optional local AI sends recent dialogue to the WardTalk server and its local language model. No exam score is produced.</small></div>
+<div class="card history-card"><h2>Conversation</h2><p class="muted">Your spoken responses and patient replies appear here. Typing is optional if the microphone fails.</p><div id="history" role="log" aria-live="polite"></div><div class="actions"><button id="fallback" class="secondary">Use text instead</button></div><div id="textFallback" hidden><label for="typed">Type your response in English</label><textarea id="typed" maxlength="1500"></textarea><button id="sendText">Send response</button></div></div></div>
+</section>
+<section id="summary" hidden>
+<div class="summary-intro"><div class="eyebrow">Practice feedback</div><h1>Reflect. Improve. Repeat.</h1><p id="summaryInfo" class="muted"></p><p id="endNote" class="muted"></p><p class="muted">Feedback is based on recognised text and a limited concept matcher. It may miss paraphrases, does not verify clinical accuracy and is not an official OET assessment.</p></div><div class="summary-grid">
+<div class="card"><h2>1. Required points</h2><p class="muted">Coverage is estimated from your own responses, including labelled typed turns. Try the suggested improvements next time.</p><div id="coverageFeedback"></div></div>
+<div class="card"><h2>2. Patient-friendly language</h2><p class="muted">These terms may need a simple explanation. Using a medical term is not automatically a mistake.</p><div id="jargonFeedback"></div></div>
+<div class="card"><h2>3. Possibly unclear words</h2><p class="muted">Recognition probabilities below 0.6 are flagged. These are possible transcription errors, not pronunciation errors.</p><div id="unclearFeedback"></div></div>
+<div class="card"><h2>4. Speaking delivery</h2><div class="metric-grid"><div class="metric"><strong id="wpm">—</strong>Estimated words per minute</div><div class="metric"><strong id="fillers">—</strong>Recognised filler words</div></div><p id="deliveryNote" class="muted"></p><small>Only recognised spoken turns are counted. Pace uses estimated recognised speech duration, not the session timer. The recogniser may omit fillers or mishear words.</small></div>
+<div class="card"><h2>Full conversation transcript</h2><div class="legend"><span><mark class="jargon">Medical term</mark></span><span><mark class="unclear">May be unclear</mark></span></div><div id="summaryHistory"></div><small>Transcript is held in this browser tab, not saved to disk.</small></div></div>
+<div class="actions summary-actions"><button id="retry">Try again</button><button id="summaryHome" class="secondary">All scenarios</button><button id="deleteSession" class="end">Delete conversation</button></div><p id="deletedNote" role="status" class="delete-note"></p>
+</section>
+</main>
+<script src="/static/feedback.js"></script>
+<script src="/static/voice.js?v=5.2"></script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+// Phase 3: deterministic patient dialogue, no network or API key.
+const PatientEngine=(()=>{
+const roles={
+ thomas:{topics:[
+ {id:'pain',match:/\b(pain|painkillers?|analgesics?|tablet[s]?|prescription)\b/i,detail:/\b(schedule|prescription|label|timing|dose|as directed|as prescribed|regularly)\b/i,ask:'When should I take my pain tablets?',follow:'How will I know when to take the next tablet?'},
+ {id:'warning',match:/\b(fever|temperature|swelling|swollen|infection|warning signs?)\b/i,detail:/\b(call|contact|seek|tell|report|get help|doctor|hospital|care team)\b/i,ask:'What warning signs should I look out for at home?',follow:'Who should I contact if I notice swelling or a fever?'},
+ {id:'physio',match:/\b(physio\w*|exercise[s]?|rehabilitation|physical therap\w*)\b/i,detail:/\b(follow.up|appointment|attend|visit|session|see|meet)\b/i,ask:'Will I need to see the physiotherapist again?',follow:'How will I arrange my follow-up appointment?'}],extras:[{match:/\b(fall|falling|walking aid|walker|crutch\w*)\b/i,reply:'I am still a little worried about walking at home. What if I need help?'}],closing:'Is there anything else I should remember before I go home?'},
+ patel:{topics:[
+ {id:'purpose',match:/\b(blood pressure|hypertension|heart|stroke)\b/i,detail:/\b(lower|control|reduce|manage|protect|keep|prevent)\b/i,ask:'Why do I need these tablets if I feel fine?',follow:'What are the tablets supposed to do for me?'},
+ {id:'taking',match:/\b(take|taking|tablet[s]?|medication|medicine|prescription)\b/i,detail:/\b(schedule|prescription|label|timing|dose|as directed|as prescribed|same time|regularly)\b/i,ask:'How should I take the tablets?',follow:'Where can I check the instructions for taking them?'},
+ {id:'effects',match:/\b(side effects?|dizz\w*|faint\w*|unwell|reaction[s]?)\b/i,detail:/\b(call|contact|seek|tell|report|get help|doctor|pharmacist|care team)\b/i,ask:'What should I do if the tablets make me feel unwell?',follow:'Who should I speak to if I notice a side effect?'}],extras:[{match:/\b(forget|forgot|missed dose)\b/i,reply:'Where can I check what to do if I forget a tablet?'}],closing:'Is there anything else I should ask my care team?'},
+ evans:{topics:[
+ {id:'fasting',match:/\b(fast\w*|eat\w*|drink\w*|food|water|empty stomach)\b/i,detail:/\b(instructions|appointment|team|before|hours?|time|letter)\b/i,ask:'Am I allowed to eat or drink before the appointment?',follow:'Where can I check exactly when I need to stop eating or drinking?'},
+ {id:'procedure',match:/\b(camera|tube|endoscop\w*|procedure|sedation|sedative)\b/i,detail:/\b(camera|look|examin\w*|check|inside|stomach|monitor\w*)\b/i,ask:'What will actually happen during the procedure?',follow:'Could you explain in simple words what the team will do?'},
+ {id:'aftercare',match:/\b(aftercare|afterwards|after|recovery|home|driv\w*|escort|rest)\b/i,detail:/\b(instructions|team|contact|call|help|escort|someone|rest|advice)\b/i,ask:'What should I expect afterwards, when I go home?',follow:'Who should I contact if I feel unwell afterwards?'}],extras:[{match:/\b(pain|hurt|scared|frightened|nervous)\b/i,reply:'I am still nervous about the procedure. Can I tell the team if I feel uncomfortable?'}],closing:'Is there anything else I should prepare?'}
+};
+const empathy=/\b(understand|worry|worried|concern|reassure|here to help|scared|nervous|anxious)\b/i;
+function create(id){if(!roles[id])throw Error('Unknown patient');return {id,heard:[],asked:[],replies:[],turn:0};}
+function next(state,text){const role=roles[state.id];const words=String(text||'').trim();if(!words)return 'Sorry, I did not catch that. Could you say it again?';state.turn++;
+// Do not reward unrelated replies or advance on obviously risky instructions.
+const risky=/\b(double|triple|extra)\b.{0,40}\b(dose|tablet|medicine|pill)|\b(ignore|hide)\b.{0,40}\b(fever|swelling|side effects?)|\b(stop|skip)\b.{0,30}\b(all|every)\b.{0,20}\b(medicine|tablet|medication)|\b(eat|drink)\b.{0,20}\b(anything|whatever)\b/i;
+if(risky.test(words))return 'That makes me worried. Could you check the care team’s instructions and explain what I should do?';
+const relevant=role.topics.some(t=>t.match.test(words))||role.extras.some(e=>e.match.test(words));
+if(!relevant){if(empathy.test(words))return 'I am still worried. Could you explain what I should do?';return 'I am not sure how that relates to my care. Could you explain what I should do about my concern?';}
+for(const t of role.topics){if(t.match.test(words)&&t.detail.test(words)&&!state.heard.includes(t.id))state.heard.push(t.id);}
+let question='';const incomplete=role.topics.find(t=>t.match.test(words)&&!state.heard.includes(t.id)&&!state.replies.includes(t.follow));
+const extra=role.extras.find(e=>e.match.test(words)&&!state.replies.includes(e.reply));
+const pending=role.topics.find(t=>!state.heard.includes(t.id)&&!state.asked.includes(t.id));
+const revisit=role.topics.find(t=>!state.heard.includes(t.id)&&!state.replies.includes(t.follow));
+if(incomplete){question=incomplete.follow;state.asked.push(incomplete.id);}else if(extra){question=extra.reply;}else if(pending){question=pending.ask;state.asked.push(pending.id);}else if(revisit){question=revisit.follow;}else if(!state.replies.includes(role.closing)){question=role.closing;}else{const endings=['Could you briefly go over the most important thing again?','Is there anything I have misunderstood?','What should I remember most?'];question=endings.find(q=>!state.replies.includes(q))||'Could you explain the part I should remember most?';}
+state.replies.push(question);return question;}
+return {create,next};})();
+
+const scenarios=[
+{id:'thomas',name:'Mr Thomas',age:68,ward:'Discharge ward',title:'Hip surgery recovery',context:'Mr Thomas is going home after hip surgery. He is anxious about falling and managing his recovery.',task:'Explain his discharge instructions, reassure him and check his understanding.',points:['Explain the pain tablet schedule using the prescription.','Explain warning signs, including swelling and fever, and when to seek help.','Explain the physiotherapy follow-up and recovery exercises.'],opening:'I am worried about falling when I get home. What should I do?'},
+{id:'patel',name:'Mrs Patel',age:54,ward:'Outpatient clinic',title:'Blood pressure tablets',context:'Mrs Patel has newly prescribed blood pressure tablets and is worried about side effects.',task:'Explain why the medicine is needed, how to take it and when to seek advice.',points:['Explain what the tablets are for.','Explain how to take them according to the prescription.','Discuss which side effects to report and how to seek advice, using the care plan.'],opening:'I have never taken blood pressure tablets before. What if they make me feel unwell?'},
+{id:'evans',name:'Mr Evans',age:45,ward:'Endoscopy unit',title:'Endoscopy preparation',context:'Mr Evans has an endoscopy tomorrow. He is frightened because he does not know what to expect.',task:'Explain preparation, the procedure and aftercare using the instructions from the clinical team.',points:['Explain the fasting rules from the appointment instructions.','Explain what happens during the procedure in everyday language.','Explain aftercare and when to seek help.'],opening:'I am really nervous about tomorrow. What happens during an endoscopy?'}
+];
+let selected=null, prepTimer=null, playbackURL=null;
+let dialogue=null, turns=[], patientLine='', failures=0;
+let epoch=0, active=false, auto=false, deadline=0, clockTimer=null, state='ready';
+let patientPending=null;
+let capture=null, pending=null, speechWatch=null, nextTimer=null, permission=null, sharedAudio=null, audioReady=null, currentUtterance=null;
+// Unlock audio synchronously from the start button, before asynchronous patient playback.
+function unlockAudio(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ try{if(!sharedAudio||sharedAudio.state==='closed')sharedAudio=new AC();const context=sharedAudio;audioReady=Promise.resolve(context.resume()).then(()=>true,()=>false);}catch{audioReady=Promise.resolve(false);}
+}
+async function getAnalyserContext(){
+ const context=sharedAudio;if(!context)throw Error('Audio activity unavailable. Use manual recording.');
+ const resumed=await Promise.race([audioReady||Promise.resolve(false),new Promise(resolve=>setTimeout(()=>resolve(false),1800))]);
+ if(!resumed||context.state==='suspended'||context.state==='interrupted'){
+  const ok=await Promise.race([Promise.resolve(context.resume()).then(()=>true,()=>false),new Promise(resolve=>setTimeout(()=>resolve(false),1800))]);
+  if(!ok||['suspended','interrupted','closed'].includes(context.state))throw Error('Audio analyser could not start. Tap Resume hands-free or use manual recording.');
+ }return context;
+}
+function closeAudio(){const old=sharedAudio;sharedAudio=null;audioReady=null;if(old)old.close().catch(()=>{});}
+
+function show(id){for(const s of ['home','brief','practice','summary']) $(s).hidden=s!==id;window.scrollTo(0,0);}
+function stopPrep(){clearInterval(prepTimer);prepTimer=null;}
+function startPrep(){stopPrep();const duration=Number($('prepMode').value);const end=Date.now()+duration*1000;$('prepProgress').max=duration;function tick(){const n=Math.max(0,Math.ceil((end-Date.now())/1000));$('clock').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');$('prepProgress').value=n;if(n===0)openPractice();}tick();prepTimer=setInterval(tick,250);}
+function choose(s){selected=s;$('briefName').textContent=`${s.name}, ${s.age}`;$('briefContext').textContent=s.context;$('briefTask').textContent=s.task;$('points').replaceChildren(...s.points.map(p=>{const li=document.createElement('li');li.textContent=p;return li;}));$('prepMode').value='120';show('brief');startPrep();}
+for(const s of scenarios){const card=document.createElement('article');card.className='card';const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent=s.name.split(' ')[1][0];const ward=document.createElement('p');ward.className='pill';ward.textContent=s.ward;const h=document.createElement('h2');h.textContent=s.name+', '+s.age;const p=document.createElement('p');p.textContent=s.title;const b=document.createElement('button');b.textContent='Choose scenario';b.onclick=()=>choose(s);card.append(avatar,ward,h,p,b);$('cards').append(card);}
+function clearPlayback(){if(playbackURL){$('playback').removeAttribute('src');$('playback').load();URL.revokeObjectURL(playbackURL);playbackURL=null;}}
+function renderTurns(target){const box=$(target);box.replaceChildren(...turns.map(t=>{const row=document.createElement('div');row.className='turn '+t.role;const label=document.createElement('strong');label.textContent=t.role==='patient'?selected.name:'You · '+(t.source==='typed'?'typed':'spoken');const text=document.createElement('div');text.textContent=t.text;row.append(label,text);return row;}));box.scrollTop=box.scrollHeight;}
+function addTurn(role,text,source,metadata={}){turns.push({role,text,source,...metadata});renderTurns('history');}
+function setPatient(text){patientLine=text;$('opening').textContent=text;addTurn('patient',text,'simulated');}
+function element(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
+function highlighted(t){const node=element('div');const text=t.text;const spans=WardFeedback.ranges(t);const edges=[...new Set([0,text.length,...spans.flatMap(r=>[r.start,r.end])])].sort((a,b)=>a-b);for(let i=0;i<edges.length-1;i++){const a=edges[i],b=edges[i+1];const active=spans.filter(r=>r.start<b&&r.end>a);const kinds=new Set(active.map(r=>r.kind));if(!kinds.size)node.append(document.createTextNode(text.slice(a,b)));else{const m=element('mark',text.slice(a,b),kinds.size>1?'both':[...kinds][0]);m.title=kinds.size>1?'Medical term; recognition may be unclear':kinds.has('unclear')?'Recognition may be unclear':'Medical term';node.append(m);}}return node;}
+function renderFeedback(){const f=WardFeedback.assess(selected.id,turns);$('summaryInfo').textContent=selected.name+' · '+f.spokenTurns+' spoken / '+f.typedTurns+' typed nurse responses';$('coverageFeedback').replaceChildren(...f.coverage.map(item=>{const row=element('div',undefined,'feedback-row');const head=element('div',undefined,'feedback-head');head.append(element('strong',item.label),element('span',item.status,'state '+item.status.toLowerCase().replaceAll(' ','-')));row.append(head);if(item.evidence)row.append(element('div','Turn '+item.evidence.turnNumber+' · '+item.evidence.source+' evidence: “'+item.evidence.text+'”','evidence'));row.append(element('p',item.hint,'muted'));return row;}));$('jargonFeedback').replaceChildren(...(f.jargon.length?f.jargon.map(j=>{const row=element('div',undefined,'feedback-row');row.append(element('strong',j.term),element('p','Try: '+j.alternative));return row;}):[element('p','No terms from the practice jargon list detected.','muted')]));$('unclearFeedback').replaceChildren(...(f.unclear.length?f.unclear.map(w=>element('p','“'+w.word+'” · Turn '+w.turnNumber+' — may be unclear','feedback-row')):[element('p',f.hasProbabilities?'No words with available recognition probabilities below the threshold. This does not guarantee perfect transcription.':'Word-level recognition data unavailable for this session.','muted')]));if(f.probabilityTurns>0&&f.probabilityTurns<f.spokenTurns)$('unclearFeedback').append(element('p','Recognition data was available for '+f.probabilityTurns+' of '+f.spokenTurns+' spoken turns.','muted'));$('wpm').textContent=f.wpm===null?'—':String(f.wpm);$('fillers').textContent=f.fillers===null?'—':String(f.fillers);$('deliveryNote').textContent=f.wpm===null?'Not enough measured speech to estimate pace. Typed responses are excluded.':f.wordCount+' recognised words in approximately '+f.seconds.toFixed(1)+' seconds of recognised speech. Typed responses are excluded.';$('summaryHistory').replaceChildren(...turns.map((t,i)=>{const row=element('div',undefined,'turn '+t.role);row.append(element('strong','Turn '+(i+1)+' · '+(t.role==='patient'?selected.name:'You · '+t.source)),highlighted(t));return row;}));$('deletedNote').textContent='';}
+function clearFeedback(){for(const id of ['coverageFeedback','jargonFeedback','unclearFeedback','summaryHistory'])$(id).replaceChildren();for(const id of ['summaryInfo','deliveryNote','deletedNote'])$(id).textContent='';$('wpm').textContent='—';$('fillers').textContent='—';}
+function requireMic(){if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)throw new Error('Open WardTalk on localhost or HTTPS in a supported browser.');}
+async function listDevices(stillCurrent=()=>true){const prior=$('mic').value;const devices=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');if(!stillCurrent())return [];const def=new Option('System default microphone','');const opts=devices.filter(d=>d.deviceId&&d.deviceId!=='default'&&d.deviceId!=='communications').map((d,i)=>new Option(d.label||`Microphone ${i+1}`,d.deviceId));$('mic').replaceChildren(def,...opts);if(opts.some(o=>o.value===prior))$('mic').value=prior;const usable=opts.filter(o=>!/droidcam|virtual|vb-audio|voicemeeter/i.test(o.text));if(!$('mic').value&&usable.length===1)$('mic').value=usable[0].value;return devices;}
+function valid(id){return id===epoch&&!$('practice').hidden;}
+function live(id){return valid(id)&&active&&Date.now()<deadline;}
+function controls(){
+ const idle=state==='ready'||state==='idle';
+ for(const id of ['devices','mic','sensitivity','start','speak','fallback','sendText','typed','patientMode'])$(id).disabled=!idle;
+ $('autoStart').disabled=!idle||auto;
+ $('autoStart').textContent=active?'Resume hands-free':'Start hands-free practice';
+ $('pauseAuto').disabled=!auto;
+ $('stop').disabled=!['recording','calibrating'].includes(state);
+ $('endSession').disabled=false;
+ $('micIndicator').classList.toggle('active',['recording','calibrating'].includes(state));
+ $('phaseState').textContent=({ready:'Ready',idle:'Your turn',permission:'Connecting microphone',speaking:'Patient speaking',calibrating:'Calibrating',recording:'Listening',transcribing:'Transcribing',thinking:'Patient thinking'})[state]||state;
+}
+function changeState(value){state=value;controls();}
+function updateClock(){
+ const left=active?WardVoice.remaining(deadline,Date.now()):300;
+ $('sessionClock').textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0');
+ $('sessionProgress').value=300-left;
+ if(active&&left===0)finishSession('Time is up.');
+}
+function startClock(){if(active)return;active=true;deadline=Date.now()+300000;clockTimer=setInterval(updateClock,200);updateClock();}
+function stopStream(c){if(!c)return;clearInterval(c.meter);clearTimeout(c.limit);clearTimeout(c.permissionTimeout);clearTimeout(c.stopTimeout);c.stream?.getTracks().forEach(t=>t.stop());c.source?.disconnect?.();c.analyser?.disconnect?.();$('level').value=0;$('meterInfo').textContent='Audio detection is idle.';}
+function cancelCapture(){const c=capture;capture=null;if(c){if(c.rec){c.rec.onstop=null;c.rec.ondataavailable=null;c.rec.onerror=null;if(c.rec.state!=='inactive')try{c.rec.stop();}catch{}}stopStream(c);}}
+function cancelPatient(){patientPending?.abort();patientPending=null;}
+function cancelWork(){cancelPatient();epoch++;active=false;auto=false;clearInterval(clockTimer);clockTimer=null;clearTimeout(nextTimer);clearTimeout(speechWatch);pending?.abort();pending=null;cancelCapture();permission?.getTracks().forEach(t=>t.stop());permission=null;window.speechSynthesis?.cancel();currentUtterance=null;closeAudio();}
+function openPractice(){
+ stopPrep();cancelWork();clearFeedback();dialogue=PatientEngine.create(selected.id);turns=[];failures=0;
+ $('practiceName').textContent=selected.name+', '+selected.age;$('voiceStatus').textContent='';$('status').textContent='Select your microphone and start hands-free practice, or record manually.';$('transcript').textContent='Your transcript will appear here.';$('device').textContent='';$('typed').value='';$('textFallback').hidden=true;clearPlayback();setPatient(selected.opening);show('practice');updateClock();changeState('ready');
+}
+$('back').onclick=()=>{stopPrep();show('home');};$('prepMode').onchange=startPrep;$('begin').onclick=openPractice;
+function eraseSession(){cancelWork();turns=[];dialogue=null;patientLine='';clearPlayback();clearFeedback();$('history').replaceChildren();$('typed').value='';$('transcript').textContent='';$('opening').textContent='';$('status').textContent='';$('voiceStatus').textContent='';$('endNote').textContent='';}
+function finishSession(reason){if($('practice').hidden)return;const unfinished=['permission','calibrating','recording','transcribing'].includes(state);cancelWork();clearPlayback();renderFeedback();$('endNote').textContent=reason+(unfinished?' An unfinished response was not included; feedback uses completed turns.':'');show('summary');}
+$('endSession').onclick=()=>finishSession('Practice ended.');
+$('exit').onclick=()=>{eraseSession();show('home');};$('retry').onclick=()=>{eraseSession();choose(selected);};$('summaryHome').onclick=()=>{eraseSession();show('home');};$('deleteSession').onclick=()=>{eraseSession();show('home');};
+function scheduleListen(id){clearTimeout(nextTimer);if(auto&&live(id))nextTimer=setTimeout(()=>{if(auto&&live(id)&&state==='idle')startRecording(true);},350);}
+function speakPatient(text){
+ const id=epoch;if(!live(id))return;clearTimeout(nextTimer);changeState('speaking');$('voiceStatus').textContent='Patient is speaking…';
+ let finished=false,watchdog;function done(message){if(finished)return;finished=true;clearTimeout(watchdog);if(!live(id))return;currentUtterance=null;$('voiceStatus').textContent=message;changeState('idle');$('status').textContent=auto?'Preparing microphone for your turn…':'Your turn. Start recording when ready.';scheduleListen(id);}
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){done('Read the patient reply above.');return;}
+ window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(text);currentUtterance=utterance;utterance.lang='en-GB';utterance.rate=.95;
+ utterance.onend=()=>done('Your turn.');utterance.onerror=()=>done('Audio playback unavailable. Read the reply above.');
+ speechWatch=watchdog=setTimeout(()=>{if(!live(id))return;done('Playback timed out. Read the patient reply.');window.speechSynthesis.cancel();},20000);
+ try{window.speechSynthesis.speak(utterance);}catch{done('Audio playback unavailable. Read the reply above.');}
+}
+$('speak').onclick=()=>{if(!['ready','idle'].includes(state))return;clearTimeout(nextTimer);startClock();speakPatient(patientLine);};
+$('patientMode').onchange=()=>{$('patientModeStatus').textContent=$('patientMode').value==='llm'?'Local AI requested. Availability checked on the next response.':'Adaptive fallback selected.';};
+async function acceptResponse(text,source,metadata={}){
+ const value=String(text||'').trim();if(!value)return;failures=0;$('textFallback').hidden=true;addTurn('nurse',value,source,metadata);
+ const id=epoch;const fallback=PatientEngine.next(dialogue,value);
+ if($('patientMode').value!=='llm') { $('patientModeStatus').textContent='Adaptive fallback active.';setPatient(fallback);speakPatient(patientLine);return; }
+ changeState('thinking');$('status').textContent='Patient is considering your response…';
+ const controller=new AbortController();patientPending=controller;
+ let reply=fallback,mode='Local AI unavailable — adaptive fallback used.';
+ const timeout=setTimeout(()=>controller.abort(),20000);
+ try{
+  const res=await fetch('/patient-reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario:selected.id,turns:turns.slice(-12).map(t=>({role:t.role,text:t.text.slice(0,1500)}))}),signal:controller.signal});
+  const data=await res.json();if(!controller.signal.aborted&&res.ok&&data.mode==='llm'&&typeof data.reply==='string'&&data.reply.trim()&&data.reply.length<=380){reply=data.reply;mode='Local AI generated this reply.';}
+ }catch{}finally{clearTimeout(timeout);}
+ if(!live(id)||patientPending!==controller)return;patientPending=null;$('patientModeStatus').textContent=mode;setPatient(reply);speakPatient(patientLine);
+}
+function noSpeech(){failures++;$('status').textContent='No words recognised. Check your microphone or try again.';if(failures>=2){auto=false;$('textFallback').hidden=false;$('status').textContent='We cannot hear you clearly. Check the microphone or use text for this turn.';}setPatient('Sorry, I did not catch that. Could you say it again?');speakPatient(patientLine);}
+$('fallback').onclick=()=>{if(!['ready','idle'].includes(state))return;auto=false;clearTimeout(nextTimer);controls();$('textFallback').hidden=!$('textFallback').hidden;if(!$('textFallback').hidden)$('typed').focus();};
+$('sendText').onclick=()=>{if(!['ready','idle'].includes(state))return;const text=$('typed').value.trim();if(!text)return;auto=false;clearTimeout(nextTimer);startClock();$('typed').value='';$('transcript').textContent=text;$('status').textContent='Typed response sent.';acceptResponse(text,'typed');};
+$('devices').onclick=async()=>{
+ if(!['ready','idle'].includes(state))return;const id=epoch;clearTimeout(nextTimer);auto=false;changeState('permission');$('status').textContent='Requesting microphone permission…';let temporary,expired=false;
+ const current=()=>valid(id)&&!expired;
+ const timeout=setTimeout(()=>{if(!current())return;expired=true;temporary?.getTracks().forEach(t=>t.stop());if(permission===temporary)permission=null;changeState(active?'idle':'ready');$('status').textContent='Microphone setup timed out. Allow permission and try again, or use text.';$('textFallback').hidden=false;},20000);
+ try{requireMic();temporary=await navigator.mediaDevices.getUserMedia({audio:true});if(!current())return;permission=temporary;await listDevices(current);if(current())$('status').textContent='Choose your microphone, then start practice.';}
+ catch(e){if(current()){$('status').textContent=e.name+': '+e.message;$('textFallback').hidden=false;}}
+ finally{clearTimeout(timeout);temporary?.getTracks().forEach(t=>t.stop());if(permission===temporary)permission=null;if(current())changeState(active?'idle':'ready');}
+};
+$('autoStart').onclick=()=>{if(!['ready','idle'].includes(state))return;const first=!active;unlockAudio();auto=true;failures=0;$('textFallback').hidden=true;startClock();if(first)speakPatient(patientLine);else{controls();startRecording(true);}};
+$('pauseAuto').onclick=()=>{auto=false;clearTimeout(nextTimer);if(['calibrating','recording','permission'].includes(state)&&capture?.automatic){cancelCapture();$('status').textContent='Hands-free paused. Unsubmitted recording discarded.';changeState('idle');}else{controls();if(state==='idle')$('status').textContent='Hands-free paused. Use manual recording or resume.';}};
+$('start').onclick=()=>{if(!['ready','idle'].includes(state))return;auto=false;clearTimeout(nextTimer);unlockAudio();startClock();startRecording(false);};
+async function startRecording(automatic){
+ if(!active||!['ready','idle'].includes(state)||(automatic&&!auto))return;const id=epoch;const c={automatic,stream:null,context:null,rec:null,chunks:[],detector:WardVoice.createDetector($('sensitivity').value)};capture=c;changeState('permission');$('status').textContent='Connecting microphone…';$('voiceStatus').textContent='';
+ c.permissionTimeout=setTimeout(()=>{if(capture===c&&live(id))recordError('Microphone permission timed out. Allow access, select your microphone and resume.');},20000);
+ try{
+ requireMic();const chosen=$('mic').value;const audio={echoCancellation:true,noiseSuppression:true,autoGainControl:true};if(chosen)audio.deviceId={exact:chosen};
+ const input=await navigator.mediaDevices.getUserMedia({audio});clearTimeout(c.permissionTimeout);if(!live(id)||capture!==c){input.getTracks().forEach(t=>t.stop());return;}c.stream=input;
+ if(automatic&&!auto){cancelCapture();changeState('idle');return;}
+ const track=input.getAudioTracks()[0];$('device').textContent='Input: '+(track.label||'Selected microphone');if(/droidcam|virtual|vb-audio|voicemeeter/i.test(track.label))$('device').textContent+=' — virtual input: check that it is connected.';
+ track.addEventListener?.('ended',()=>{if(capture===c&&live(id))recordError('Microphone disconnected. Select an input and resume.');});
+ const actual=track.getSettings().deviceId;if(Array.from($('mic').options).some(o=>o.value===actual))$('mic').value=actual;
+ // Do not block recording on enumeration or an audio-context resume promise.
+ let analyser,samples;try{const ctx=await getAnalyserContext();if(!live(id)||capture!==c)return;c.source=ctx.createMediaStreamSource(input);analyser=c.analyser=ctx.createAnalyser();analyser.fftSize=2048;c.source.connect(analyser);samples=new Float32Array(analyser.fftSize);}catch(e){if(automatic)throw e;}
+ if(!live(id)||capture!==c)return;
+ const rec=new MediaRecorder(input);c.rec=rec;rec.ondataavailable=e=>{if(e.data.size)c.chunks.push(e.data);};rec.onerror=e=>{if(capture===c&&live(id))recordError('Recording error: '+(e.error?.message||'Unknown error'));};rec.onstop=()=>completeCapture(c,id);
+ rec.start();c.startedAt=performance.now();changeState(automatic?'calibrating':'recording');$('status').textContent=automatic?'Checking room noise — stay quiet briefly.':'Recording — speak in English, then finish your turn.';
+ if(analyser)c.meter=setInterval(()=>{if(capture!==c||!live(id)||!['calibrating','recording'].includes(state))return;analyser.getFloatTimeDomainData(samples);let sum=0;for(const x of samples)sum+=x*x;const rms=Math.sqrt(sum/samples.length);$('level').value=Math.min(100,rms*600);if(!automatic)return;const now=performance.now(),d=c.detector.sample(rms,now);if(d.calibrating){$('meterInfo').textContent='Measuring room noise…';return;}if(state==='calibrating'){changeState('recording');$('status').textContent='Listening — speak naturally in English.';}$('meterInfo').textContent='Audio level '+(rms*100).toFixed(2)+'% · Detection threshold '+(d.threshold*100).toFixed(2)+'% · '+(d.loud?'Sound detected':'Quiet');if(d.started)$('status').textContent=d.loud?'Speech detected — finish speaking naturally.':'Pause detected — submitting in '+(Math.max(0,WardVoice.SILENCE_MS-d.quietMs)/1000).toFixed(1)+'s (brief noise ignored).' ;else if(now-c.startedAt>=8000)$('status').textContent='No speech detected yet. Check the input meter or adjust sensitivity after pausing.';if(d.complete){$('status').textContent='Pause complete — submitting your recording…';stopRecording();}},40);
+ c.limit=setTimeout(()=>{if(capture!==c||!live(id))return;if(automatic&&!c.detector.started){cancelCapture();changeState('idle');noSpeech();}else stopRecording();},30000);
+ }catch(e){if(live(id)&&capture===c)recordError(e.name+': '+e.message);}
+ function recordError(message){cancelCapture();auto=false;changeState('idle');$('status').textContent=message;$('textFallback').hidden=false;}
+}
+function stopRecording(){const c=capture;if(!c||c.rec?.state!=='recording')return;clearInterval(c.meter);clearTimeout(c.limit);changeState('transcribing');$('status').textContent='Finishing recording…';c.stopTimeout=setTimeout(()=>{if(capture!==c)return;cancelCapture();auto=false;changeState('idle');$('status').textContent='Recording did not finish. Resume hands-free or use text; completed turns are kept.';$('textFallback').hidden=false;},5000);try{c.rec.stop();}catch(e){cancelCapture();auto=false;changeState('idle');$('status').textContent=e.message;$('textFallback').hidden=false;}}
+$('stop').onclick=stopRecording;
+async function completeCapture(c,id){
+ if(capture!==c||!live(id))return;capture=null;stopStream(c);const blob=new Blob(c.chunks,{type:c.rec.mimeType||'audio/webm'});if(!blob.size){changeState('idle');noSpeech();return;}
+ clearPlayback();playbackURL=URL.createObjectURL(blob);$('playback').src=playbackURL;$('status').textContent='Transcribing audio…';changeState('transcribing');const controller=new AbortController();pending=controller;const timeout=setTimeout(()=>{if(pending!==controller)return;pending=null;controller.abort();if(live(id)){auto=false;changeState('idle');$('status').textContent='Transcription timed out. Completed turns are kept. Resume or use text.';$('textFallback').hidden=false;}},45000);
+ try{const form=new FormData();form.append('audio',blob,'recording');const response=await fetch('/transcribe',{method:'POST',body:form,signal:controller.signal});if(!live(id)||controller.signal.aborted||pending!==controller)return;let result;try{result=await response.json();}catch{throw Error(response.status===413?'Recording too large. Try a shorter response.':'The server returned an unexpected response (HTTP '+response.status+').');}if(!live(id)||controller.signal.aborted||pending!==controller)return;if(!response.ok)throw Error(result?.error||'Server error');if(!result||typeof result.text!=='string')throw Error('Invalid transcription response.');const text=String(result.text||'').trim();$('transcript').textContent=text||'No words recognised. Play your recording and check your input device.';if(text){$('status').textContent='Transcription complete.';acceptResponse(text,'spoken',{words:Array.isArray(result.words)?result.words:[],speechSeconds:typeof result.speechSeconds==='number'?result.speechSeconds:null});}else noSpeech();}
+ catch(e){if(live(id)&&pending===controller){auto=false;changeState('idle');$('status').textContent='Transcription unavailable. Your completed turns are kept. Check the server and tap Resume hands-free or use text. '+(e.name==='AbortError'?'Request timed out.':e.message);$('textFallback').hidden=false;}}
+ finally{clearTimeout(timeout);if(pending===controller)pending=null;}
+}
+function pauseForInterruption(message){
+ if(!active)return;cancelPatient();auto=false;epoch++;clearTimeout(nextTimer);
+ if(capture)cancelCapture();
+ if(pending){const old=pending;pending=null;old.abort();}
+ if(state==='speaking'){clearTimeout(speechWatch);window.speechSynthesis?.cancel();currentUtterance=null;}
+ if(permission){permission.getTracks().forEach(t=>t.stop());permission=null;}
+ // Invalidate asynchronous permission requests, playback and transcription callbacks.
+ changeState('idle');$('status').textContent=message;$('textFallback').hidden=false;
+}
+window.addEventListener('offline',()=>pauseForInterruption('Connection lost. Completed turns are kept. Tap Resume hands-free when ready. The session timer continues.'));
+window.addEventListener('online',()=>{if(active&&state==='idle'&&$('status').textContent.startsWith('Connection lost'))$('status').textContent='Connection restored. Tap Resume hands-free when ready. The session timer continues.';});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)pauseForInterruption('Practice paused while the tab was hidden. Tap Resume hands-free when ready. The session timer continues.');else if(active)updateClock();});
+window.addEventListener('pagehide',()=>{stopPrep();cancelWork();clearPlayback();});
+window.addEventListener('pageshow',event=>{if(!event.persisted)return;if(!$('practice').hidden){finishSession('Practice ended when you left the page.');}else if(!$('brief').hidden){show('home');}});
+
+</script>
+<script>
+// Phase 6 presentation only; the Phase 5.2 session engine above is unchanged.
+(() => {
+ const practice=document.getElementById('practice');
+ const settings=document.getElementById('micSettings');
+ const sync=()=>{if(!practice.hidden){settings.open=true;document.getElementById('practiceAvatar').textContent=selected.name.split(' ')[1][0];document.getElementById('practiceWard').textContent=selected.ward;}};
+ new MutationObserver(sync).observe(practice,{attributes:true,attributeFilter:['hidden']});
+ for(const id of ['autoStart','start'])document.getElementById(id).addEventListener('click',()=>{settings.open=false;});
+})();
+</script>
+</body>
+</html>

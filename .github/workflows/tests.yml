@@ -1,0 +1,21 @@
+name: WardTalk regression checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install 'Flask>=3.1.2,<4' 'waitress==3.0.2'
+      - run: python tests/backend_metadata_test.py
+      - run: python tests/deployment_test.py
+      - run: python tests/patient_ai_test.py
+      - run: node tests/voice.test.js
+      - run: node tests/feedback.test.js
